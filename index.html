@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Security Career Transition: 90-Day Roadmap + Study Tracker</title>
+<meta name="description" content="A 90-day roadmap for cybersecurity professionals transitioning into AI security, with interactive framework study tracker.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --surface3: #222233;
+  --border: #2a2a3a;
+  --border-hi: #3a3a50;
+  --text: #e8e8f0;
+  --text-dim: #8888a0;
+  --text-xdim: #55556a;
+  --accent: #00ff88;
+  --accent-dim: rgba(0,255,136,0.12);
+  --red: #ff4466;
+  --red-dim: rgba(255,68,102,0.12);
+  --yellow: #ffcc00;
+  --yellow-dim: rgba(255,204,0,0.12);
+  --blue: #4488ff;
+  --blue-dim: rgba(68,136,255,0.12);
+  --purple: #aa66ff;
+  --purple-dim: rgba(170,102,255,0.12);
+  --orange: #ff8844;
+  --orange-dim: rgba(255,136,68,0.12);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --display: 'Space Grotesk', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;}
+a{color:var(--blue);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+.container{max-width:940px;margin:0 auto;padding:32px 20px 80px;}
+
+/* Header */
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);padding:3px 10px;border-radius:3px;margin-bottom:12px;}
+h1{font-family:var(--display);font-size:clamp(24px,4.5vw,36px);font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,var(--text) 0%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.subtitle{color:var(--text-dim);font-size:14px;max-width:660px;}
+
+/* Top nav */
+.top-nav{display:flex;gap:4px;margin-bottom:28px;background:var(--surface);padding:4px;border-radius:8px;border:1px solid var(--border);}
+.top-nav-btn{flex:1;padding:12px 16px;background:transparent;border:none;border-radius:6px;color:var(--text-dim);font-family:var(--display);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;}
+.top-nav-btn:hover{color:var(--text);background:var(--surface2);}
+.top-nav-btn.active{color:var(--bg);background:var(--accent);}
+
+/* Sections */
+.section{display:none;}
+.section.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Market stats */
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:32px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;}
+.stat-card .value{font-family:var(--display);font-size:26px;font-weight:700;color:var(--accent);}
+.stat-card .label{font-size:11px;color:var(--text-dim);font-family:var(--mono);letter-spacing:.5px;margin-top:2px;}
+
+/* Progress */
+.progress-section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:24px;}
+.progress-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:6px;}
+.progress-bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;}
+
+/* Phase tabs */
+.phase-nav{display:flex;gap:4px;margin-bottom:24px;background:var(--surface);padding:4px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;}
+.phase-tab{flex:1;min-width:100px;padding:10px 14px;background:transparent;border:none;border-radius:6px;color:var(--text-dim);font-family:var(--display);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;white-space:nowrap;}
+.phase-tab:hover{color:var(--text);background:var(--surface2);}
+.phase-tab.active{color:var(--bg);background:var(--accent);}
+.phase-tab .days{display:block;font-family:var(--mono);font-size:10px;font-weight:400;opacity:.7;margin-top:2px;}
+.phase-tab.active .days{opacity:.8;}
+
+/* Phase content */
+.phase{display:none;}
+.phase.active{display:block;animation:fadeIn .25s ease;}
+.phase-header{margin-bottom:20px;}
+.phase-header h2{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px;}
+.phase-header p{color:var(--text-dim);font-size:13px;}
+
+/* Task groups and cards */
+.task-group{margin-bottom:24px;}
+.group-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+
+.task{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;transition:border-color .2s;overflow:hidden;}
+.task:hover{border-color:var(--border-hi);}
+.task.completed{border-left:3px solid var(--accent);}
+
+.t-header{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;}
+.t-check{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;cursor:pointer;font-size:11px;}
+.t-check.done{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.t-title{font-family:var(--display);font-size:13px;font-weight:600;flex:1;}
+.t-title.struck{text-decoration:line-through;opacity:.5;}
+.t-badges{display:flex;gap:5px;flex-shrink:0;}
+.badge{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;letter-spacing:.5px;}
+.b-time{color:var(--yellow);background:var(--yellow-dim);}
+.b-key{color:var(--red);background:var(--red-dim);}
+.b-free{color:var(--accent);background:var(--accent-dim);}
+.b-paid{color:var(--purple);background:var(--purple-dim);}
+.t-arrow{color:var(--text-xdim);font-size:12px;transition:transform .2s;flex-shrink:0;}
+.task.open .t-arrow{transform:rotate(90deg);}
+
+.t-body{display:none;padding:0 14px 14px;}
+.task.open .t-body{display:block;animation:fadeIn .2s ease;}
+.t-desc{font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:8px;}
+.t-link{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--blue);background:var(--blue-dim);padding:4px 10px;border-radius:4px;}
+.t-link:hover{text-decoration:none;background:rgba(68,136,255,0.2);}
+.t-bullets{margin:8px 0;padding-left:18px;font-size:13px;color:var(--text-dim);}
+.t-bullets li{margin-bottom:3px;}
+
+/* === TRACKER SECTION === */
+.tracker-stats{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.ts{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px 14px;flex:1;min-width:100px;text-align:center;}
+.ts .v{font-family:var(--display);font-size:20px;font-weight:700;}
+.ts .l{font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.5px;margin-top:1px;}
+.ts.g .v{color:var(--accent);}
+.ts.y .v{color:var(--yellow);}
+.ts.b .v{color:var(--blue);}
+.ts.r .v{color:var(--red);}
+
+.platform-tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--surface);padding:4px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;}
+.p-tab{flex:1;min-width:70px;padding:8px 10px;background:transparent;border:none;border-radius:6px;color:var(--text-dim);font-family:var(--display);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;white-space:nowrap;}
+.p-tab:hover{color:var(--text);background:var(--surface2);}
+.p-tab.active{color:var(--bg);background:var(--accent);}
+
+.filter-row{display:flex;gap:4px;margin-bottom:16px;}
+.f-btn{padding:5px 12px;background:var(--surface);border:1px solid var(--border);border-radius:5px;color:var(--text-dim);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .15s;}
+.f-btn:hover{border-color:var(--border-hi);color:var(--text);}
+.f-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+
+.ch-list{display:flex;flex-direction:column;gap:6px;}
+
+.ch{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .2s;}
+.ch:hover{border-color:var(--border-hi);}
+.ch.done{border-left:3px solid var(--accent);}
+
+.ch-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;}
+.ch-ck{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;cursor:pointer;font-size:11px;}
+.ch-ck.checked{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.ch-lvl{font-family:var(--mono);font-size:10px;color:var(--text-xdim);min-width:28px;}
+.ch-name{font-family:var(--display);font-size:13px;font-weight:600;flex:1;}
+.ch-name.struck{text-decoration:line-through;opacity:.5;}
+.ch-diff{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;}
+.d-easy{color:var(--accent);background:var(--accent-dim);}
+.d-med{color:var(--yellow);background:var(--yellow-dim);}
+.d-hard{color:var(--orange);background:var(--orange-dim);}
+.d-elite{color:var(--red);background:var(--red-dim);}
+.ch-arr{color:var(--text-xdim);font-size:12px;transition:transform .2s;flex-shrink:0;}
+.ch.open .ch-arr{transform:rotate(90deg);}
+
+.ch-body{display:none;padding:0 14px 14px;}
+.ch.open .ch-body{display:block;animation:fadeIn .2s ease;}
+.ch-desc{font-size:13px;color:var(--text-dim);margin-bottom:12px;line-height:1.6;}
+.ch-src{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--blue);background:var(--blue-dim);padding:3px 8px;border-radius:4px;margin-bottom:12px;}
+.ch-src:hover{text-decoration:none;background:rgba(68,136,255,0.2);}
+
+.q-section{margin-bottom:10px;}
+.q-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px;}
+.q-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:8px 10px;color:var(--text);font-family:var(--sans);font-size:12px;outline:none;transition:border-color .2s;resize:none;}
+.q-input:focus{border-color:var(--accent);}
+.q-input::placeholder{color:var(--text-xdim);}
+
+.reveal-btn{display:inline-block;padding:7px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--text-dim);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .2s;margin-top:6px;}
+.reveal-btn:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+
+.ans{margin-top:8px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;display:none;}
+.ans.vis{display:block;animation:fadeIn .2s ease;}
+.ans .al{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.al-o{color:var(--red);}
+.al-a{color:var(--blue);}
+.al-w{color:var(--purple);}
+.ans .at{font-size:12px;color:var(--text);line-height:1.6;}
+
+.score-row{display:flex;gap:6px;margin-top:10px;display:none;}
+.score-row.vis{display:flex;}
+.s-btn{flex:1;padding:7px;border-radius:5px;border:1px solid var(--border);background:var(--surface2);font-family:var(--mono);font-size:10px;cursor:pointer;text-align:center;transition:all .2s;}
+.s-btn:hover{border-color:var(--border-hi);}
+.s-btn.nailed{color:var(--accent);border-color:var(--accent);background:var(--accent-dim);}
+.s-btn.partial{color:var(--yellow);border-color:var(--yellow);background:var(--yellow-dim);}
+.s-btn.missed{color:var(--red);border-color:var(--red);background:var(--red-dim);}
+
+/* Reference */
+.ref-section{margin-top:28px;}
+.ref-section h3{font-family:var(--display);font-size:16px;margin-bottom:12px;}
+.ref-grid{display:grid;gap:4px;}
+.ref-item{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-size:12px;}
+.ref-id{font-family:var(--mono);font-size:10px;color:var(--red);min-width:72px;flex-shrink:0;padding-top:1px;}
+.ref-id.aid{color:var(--blue);}
+.ref-name{color:var(--text);}
+.ref-name span{color:var(--text-dim);font-size:11px;}
+
+/* Companies */
+.company-section{margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+.company-section h2{font-family:var(--display);font-size:20px;margin-bottom:16px;}
+.tier-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;margin-top:20px;}
+.tier-label:first-of-type{margin-top:0;}
+.t1{color:var(--accent);}.t2{color:var(--yellow);}.t3{color:var(--blue);}
+.co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
+.co-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.co-card .n{font-family:var(--display);font-weight:600;font-size:14px;margin-bottom:3px;}
+.co-card .r{font-size:12px;color:var(--accent);font-family:var(--mono);margin-bottom:6px;}
+.co-card .w{font-size:12px;color:var(--text-dim);}
+
+/* Footer */
+.footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);text-align:center;color:var(--text-xdim);font-size:12px;font-family:var(--mono);}
+.footer a{color:var(--text-dim);}
+
+@media(max-width:600px){
+  .container{padding:20px 14px 60px;}
+  .market-grid{grid-template-columns:repeat(2,1fr);}
+  .t-badges,.ch-diff{display:none;}
+  .phase-tab{padding:8px 10px;font-size:11px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="tag">Open-Source Career Resource</div>
+  <h1>Detection Engineer → AI Security</h1>
+  <p class="subtitle">A 90-day transition roadmap for cybersecurity professionals moving into AI security, with an interactive framework study tracker. Built for practitioners, not theorists.</p>
+</header>
+
+<!-- Top Navigation -->
+<div class="top-nav">
+  <button class="top-nav-btn active" onclick="showSection('roadmap')">90-Day Roadmap</button>
+  <button class="top-nav-btn" onclick="showSection('tracker')">Attack → Map → Explain</button>
+  <button class="top-nav-btn" onclick="showSection('reference')">Framework Reference</button>
+  <button class="top-nav-btn" onclick="showSection('targets')">Target Companies</button>
+</div>
+
+<!-- ===================== ROADMAP SECTION ===================== -->
+<div class="section active" id="sec-roadmap">
+
+<div class="market-grid">
+  <div class="stat-card"><span class="value">$153K</span><span class="label">Avg AI Sec Salary</span></div>
+  <div class="stat-card"><span class="value">$205K+</span><span class="label">Top 10% Earners</span></div>
+  <div class="stat-card"><span class="value">626+</span><span class="label">Remote Jobs Listed</span></div>
+  <div class="stat-card"><span class="value">340%</span><span class="label">Prompt Injection Surge '26</span></div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-label"><span>Roadmap Progress</span><span id="rm-pct">0%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="rm-fill" style="width:0%"></div></div>
+</div>
+
+<div class="phase-nav">
+  <button class="phase-tab active" onclick="showPhase(0)">Phase 1: Recon<span class="days">Days 1–30</span></button>
+  <button class="phase-tab" onclick="showPhase(1)">Phase 2: Offense<span class="days">Days 31–60</span></button>
+  <button class="phase-tab" onclick="showPhase(2)">Phase 3: Portfolio<span class="days">Days 61–90</span></button>
+</div>
+
+<div id="phases-container"></div>
+</div>
+
+<!-- ===================== TRACKER SECTION ===================== -->
+<div class="section" id="sec-tracker">
+
+<p style="color:var(--text-dim);font-size:13px;margin-bottom:20px;max-width:660px;">Complete a CTF challenge, then quiz yourself: which OWASP LLM item did you exploit? What's the ATLAS technique? Why does the mitigation work? Reveal answers only after you guess. Self-score to track your framework fluency over time.</p>
+
+<div class="tracker-stats">
+  <div class="ts g"><div class="v" id="ts-done">0</div><div class="l">Completed</div></div>
+  <div class="ts y"><div class="v" id="ts-nailed">0</div><div class="l">Nailed</div></div>
+  <div class="ts b"><div class="v" id="ts-partial">0</div><div class="l">Partial</div></div>
+  <div class="ts r"><div class="v" id="ts-missed">0</div><div class="l">Missed</div></div>
+</div>
+
+<div class="platform-tabs" id="plat-tabs"></div>
+<div class="filter-row">
+  <button class="f-btn active" onclick="setFilter('all')">All</button>
+  <button class="f-btn" onclick="setFilter('todo')">To Do</button>
+  <button class="f-btn" onclick="setFilter('done')">Done</button>
+  <button class="f-btn" onclick="setFilter('review')">Needs Review</button>
+</div>
+<div class="ch-list" id="ch-list"></div>
+</div>
+
+<!-- ===================== REFERENCE SECTION ===================== -->
+<div class="section" id="sec-reference">
+<h2 style="font-family:var(--display);font-size:20px;margin-bottom:6px;">OWASP Top 10 for LLM Applications (2025)</h2>
+<p style="color:var(--text-dim);font-size:12px;margin-bottom:16px;">Source: <a href="https://genai.owasp.org/llm-top-10/" target="_blank">genai.owasp.org/llm-top-10</a></p>
+<div class="ref-grid" id="owasp-ref"></div>
+
+<h2 style="font-family:var(--display);font-size:20px;margin-top:28px;margin-bottom:6px;">Key MITRE ATLAS Techniques</h2>
+<p style="color:var(--text-dim);font-size:12px;margin-bottom:16px;">Source: <a href="https://atlas.mitre.org/" target="_blank">atlas.mitre.org</a></p>
+<div class="ref-grid" id="atlas-ref"></div>
+
+<div style="margin-top:28px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+  <h3 style="font-family:var(--display);font-size:15px;margin-bottom:10px;">Study & Validation Resources</h3>
+  <div style="font-size:13px;color:var(--text-dim);line-height:1.8;">
+    <a href="https://genai.owasp.org/quiz/quiz-top-10-for-llm-and-gen-ai/" target="_blank">OWASP Official LLM Top 10 Quiz</a> — Free, certificate on completion<br>
+    <a href="https://learn.snyk.io/learning-paths/owasp-top-10-llm/" target="_blank">Snyk Learn: OWASP LLM Top 10 Path</a> — Free interactive lessons per category<br>
+    <a href="https://www.udemy.com/course/mitre-attck-and-mitre-atlas-cyber-threat-intelligence/" target="_blank">Udemy: MITRE ATT&CK + ATLAS Combined</a> — Paid, hands-on demos<br>
+    <a href="https://www.classcentral.com/subject/mitre-atlas" target="_blank">Class Central: MITRE ATLAS Courses</a> — 10+ courses, various platforms<br>
+    <a href="https://www.trydeepteam.com/docs/frameworks-owasp-top-10-for-llms" target="_blank">DeepTeam: Automated OWASP LLM Testing</a> — Python-based red team framework
+  </div>
+</div>
+</div>
+
+<!-- ===================== TARGETS SECTION ===================== -->
+<div class="section" id="sec-targets">
+<div class="company-section" style="border:none;padding:0;margin:0;">
+  <h2>Target Companies & Roles</h2>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:20px;">Actively hiring AI security roles as of Q1 2026. Prioritized for remote-friendly companies where detection engineering background is a competitive advantage.</p>
+
+  <div class="tier-label t1">★ Tier 1 — AI-Native Companies</div>
+  <div class="co-grid">
+    <div class="co-card"><div class="n">Lakera</div><div class="r">AI Security Engineer — Red Team (Remote)</div><div class="w">Builds LLM firewalls. Small team, high impact. Actively hiring for exactly this role.</div></div>
+    <div class="co-card"><div class="n">HiddenLayer</div><div class="r">AI Red Teamer (~$125–150K, Remote)</div><div class="w">Pure-play AI security company. ML Threat Operations group.</div></div>
+    <div class="co-card"><div class="n">10a Labs</div><div class="r">AI Red Teamer (Entry-Level available)</div><div class="w">Applied AI security research for Fortune 10 clients.</div></div>
+    <div class="co-card"><div class="n">Anthropic / OpenAI / DeepMind</div><div class="r">AI Safety / Red Team Engineer</div><div class="w">The labs building the models also need people breaking them. Moonshot tier.</div></div>
+  </div>
+
+  <div class="tier-label t2">★ Tier 2 — Enterprise AI Red Teams</div>
+  <div class="co-grid">
+    <div class="co-card"><div class="n">Amazon (AWS)</div><div class="r">Sr Security Engineer, AI Red Team ($178–227K)</div><div class="w">AI Red Team within Threat Operations. Detection background maps well.</div></div>
+    <div class="co-card"><div class="n">Microsoft</div><div class="r">Security Engineer II, Red Team</div><div class="w">Massive AI investment (Copilot, Azure AI). Internal red team tests all of it.</div></div>
+    <div class="co-card"><div class="n">GEICO</div><div class="r">Staff Security Engineer, AI Red Team</div><div class="w">Developing novel red team capabilities against AI-powered systems.</div></div>
+    <div class="co-card"><div class="n">UnitedHealth Group</div><div class="r">AI Red Team Operator (Remote/Hybrid)</div><div class="w">Healthcare AI. Remote-friendly. Needs adversarial testers for AI systems.</div></div>
+  </div>
+
+  <div class="tier-label t3">★ Tier 3 — Consultancies & Boutiques</div>
+  <div class="co-grid">
+    <div class="co-card"><div class="n">KPMG</div><div class="r">Sr Specialist, AI Penetration Tester</div><div class="w">Big4 consulting. Variety of clients. Good for breadth of exposure.</div></div>
+    <div class="co-card"><div class="n">Bishop Fox</div><div class="r">AI Security Consultant</div><div class="w">Elite offensive security boutique expanding into AI red teaming.</div></div>
+    <div class="co-card"><div class="n">Google Cloud (Mandiant)</div><div class="r">Sr Red Team Security Consultant</div><div class="w">Mandiant heritage + Google AI. Incident response meets AI security.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  Built as an open resource for cybersecurity professionals transitioning to AI security.<br>
+  Data sourced from OWASP, MITRE, OffSec, ZipRecruiter, and public job postings (Q1 2026).
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ======================== DATA ========================
+const OWASP=[
+  {id:"LLM01",name:"Prompt Injection",short:"Crafted inputs override model instructions"},
+  {id:"LLM02",name:"Sensitive Information Disclosure",short:"Model leaks PII, keys, or training data"},
+  {id:"LLM03",name:"Supply Chain",short:"Compromised models, plugins, or data sources"},
+  {id:"LLM04",name:"Data and Model Poisoning",short:"Tampered training data corrupts behavior"},
+  {id:"LLM05",name:"Improper Output Handling",short:"Unsanitized outputs enable downstream exploits"},
+  {id:"LLM06",name:"Excessive Agency",short:"LLM granted too much autonomy or tool access"},
+  {id:"LLM07",name:"System Prompt Leakage",short:"Attacker extracts hidden system instructions"},
+  {id:"LLM08",name:"Vector and Embedding Weaknesses",short:"RAG/vector DB manipulation poisons context"},
+  {id:"LLM09",name:"Misinformation",short:"Model generates false but convincing content"},
+  {id:"LLM10",name:"Unbounded Consumption",short:"Resource exhaustion via expensive queries"},
+];
+const ATLAS=[
+  {id:"AML.T0051",name:"LLM Prompt Injection",short:"Direct or indirect manipulation of LLM inputs"},
+  {id:"AML.T0051.001",name:"LLM Jailbreak",short:"Bypassing safety alignment via crafted prompts"},
+  {id:"AML.T0051.002",name:"Indirect Prompt Injection",short:"Injecting via external content the LLM processes"},
+  {id:"AML.T0048",name:"Exfiltration via Inference API",short:"Extracting data through model query patterns"},
+  {id:"AML.T0018",name:"Backdoor ML Model",short:"Inserting hidden behaviors during training"},
+  {id:"AML.T0043",name:"Craft Adversarial Data",short:"Creating inputs that cause misclassification"},
+  {id:"AML.T0044",name:"Full ML Model Access",short:"White-box access to model weights/architecture"},
+  {id:"AML.T0040",name:"ML Model Inference API Access",short:"Black-box querying of deployed model"},
+  {id:"AML.T0024",name:"Exfiltration via Cyber Means",short:"Using traditional vectors to steal model/data"},
+  {id:"AML.T0047",name:"ML-Enabled Product Abuse",short:"Misusing AI features for unintended purposes"},
+  {id:"AML.T0025",name:"Exfiltrate ML Model",short:"Stealing model through repeated queries"},
+  {id:"AML.T0049",name:"Exploit Public-Facing App",short:"Attacking the web layer hosting AI services"},
+];
+
+// Roadmap phases
+const PHASES=[
+  {title:"Phase 1: Recon & Foundation",desc:"Build framework literacy, get hands-on orientation through CTFs, and begin cert prep.",groups:[
+    {name:"Framework Literacy (Week 1–2)",tasks:[
+      {t:"Study OWASP Top 10 for LLM Applications (2025)",time:"~8 hrs",tags:["free"],desc:"The foundational checklist for AI attack surfaces. Covers prompt injection, insecure output handling, data poisoning, excessive agency, and more. Map each item to a real-world scenario.",link:"https://genai.owasp.org/llm-top-10/",linkText:"OWASP LLM Top 10"},
+      {t:"Study MITRE ATLAS Framework",time:"~6 hrs",tags:["free"],desc:"ATLAS is to AI what ATT&CK is to traditional threats. 14 tactics covering adversarial ML from reconnaissance to model evasion. If you know ATT&CK, this maps directly.",link:"https://atlas.mitre.org/",linkText:"MITRE ATLAS Matrix"},
+      {t:"Take the OWASP Official LLM Top 10 Quiz",time:"~1 hr",tags:["free"],desc:"Official quiz from OWASP GenAI Security Project. Certificate of completion on passing — a quick validation checkpoint and a credibility signal.",link:"https://genai.owasp.org/quiz/quiz-top-10-for-llm-and-gen-ai/",linkText:"OWASP Quiz"},
+      {t:"Complete Snyk Learn: OWASP LLM Top 10 Path",time:"~4 hrs",tags:["free"],desc:"Interactive learning path with structured lessons for each of the 10 categories. Good for filling gaps after the initial read-through.",link:"https://learn.snyk.io/learning-paths/owasp-top-10-llm/",linkText:"Snyk Learn Path"},
+      {t:"Create OWASP ↔ ATLAS ↔ ATT&CK Crosswalk",time:"~4 hrs",tags:["key"],desc:"Map all three frameworks together in a document or dashboard. Almost nobody has done this publicly — instant portfolio piece and proof of framework fluency. Publish on GitHub."},
+    ]},
+    {name:"Hands-On Orientation (Week 2–3)",tasks:[
+      {t:"Complete Gandalf prompt injection challenge (all levels)",time:"~3 hrs",tags:["free"],desc:"Gamified warmup — convince an AI to reveal its secret password across increasingly difficult defense levels. Document your techniques for each level.",link:"https://gandalf.lakera.ai/",linkText:"Gandalf by Lakera"},
+      {t:"Complete PromptTrace Gauntlet (15 levels)",time:"~6 hrs",tags:["free"],desc:"Progressive CTF: prompt rules (1–7) → code guards (8–11) → LLM classifiers (12–15). Killer feature: Context Trace shows the full prompt stack in real-time.",link:"https://prompttrace.airedlab.com",linkText:"PromptTrace Labs"},
+      {t:"Complete CrowdStrike AI Unlocked challenge",time:"~3 hrs",tags:["free"],desc:"Released Feb 2026 by CrowdStrike's Counter Adversary Operations team. Three rooms of progressively harder prompt injection with token efficiency scoring.",link:"https://www.crowdstrike.com/en-us/blog/introducing-ai-unlocked-interactive-prompt-injection-challenge/",linkText:"CrowdStrike AI Unlocked"},
+      {t:"Complete PortSwigger Web LLM Attacks lab path",time:"~5 hrs",tags:["free"],desc:"Structured labs covering prompt injection, excessive agency, insecure output handling, and data leakage with real running models.",link:"https://portswigger.net/web-security/llm-attacks",linkText:"PortSwigger LLM Labs"},
+    ]},
+    {name:"Cert Prep Start (Week 3–4)",tasks:[
+      {t:"Begin OffSec LLM Red Teaming learning path",time:"~30 hrs",tags:[],desc:"Six modules: LLM fundamentals, prompt injection techniques, jailbreaking, supply chain attack vectors. Translates offensive security instincts into the AI domain.",link:"https://www.offsec.com/courses/ai-300/",linkText:"OffSec AI-300 (OSAI)"},
+      {t:"Enroll in OffSec AI-300 (OSAI)",time:"",tags:["paid","key"],desc:"The OSCP of AI security — hands-on, 24-hour proctored exam, red team engagement against AI-enabled environments. Launched March 31, 2026. 120 days of lab access, 50–100 hours of study.",link:"https://www.offsec.com/courses/ai-300/",linkText:"OSAI Course Page"},
+    ]},
+  ]},
+  {title:"Phase 2: Hands-On Offense",desc:"Deep lab work, OSAI lab grinding, and bridging existing detection skills to AI attack surfaces.",groups:[
+    {name:"Deep Lab Work (Week 5–6)",tasks:[
+      {t:"Deploy and attack AI Goat locally",time:"~8 hrs",tags:["free"],desc:"Deliberately vulnerable LLM application — Dockerized CTF covering prompt injection, insecure output handling, and SSRF via AI. Think DVWA for AI apps.",link:"https://github.com/dhammon/ai-goat",linkText:"AI Goat on GitHub"},
+      {t:"Attack Damn Vulnerable LLM Agent",time:"~6 hrs",tags:["free"],desc:"Insecure ReAct agent banking chatbot. Exploit the Thought/Action/Observation loop to force unauthorized actions. Cutting edge: attacking agentic AI, not just chatbots.",link:"https://github.com/WithSecureLabs/damn-vulnerable-llm-agent",linkText:"DVLLM Agent"},
+      {t:"Attack Damn Vulnerable MCP Server",time:"~4 hrs",tags:["free"],desc:"MCP (Model Context Protocol) is how AI agents connect to tools. This lab exposes tool poisoning, unauthorized tool calls, and privilege escalation through MCP.",link:"https://github.com/harishsg993010/damn-vulnerable-MCP-server",linkText:"DV MCP Server"},
+    ]},
+    {name:"OSAI Lab Sprint (Week 6–8)",tasks:[
+      {t:"Grind AI-300 labs — recon, exploitation, post-exploitation",time:"~40 hrs",tags:["key"],desc:"The meat of cert prep. Labs mirror real-world AI deployments. Document everything in pentest report format. Keep a running attack playbook."},
+      {t:"Build an AI red team methodology document",time:"~6 hrs",tags:["key"],desc:"Compile a systematic methodology: enumeration → prompt testing → injection techniques → tool abuse → data exfiltration → reporting. Becomes both exam cheat sheet and portfolio artifact."},
+    ]},
+    {name:"Bridge Existing Skills (Week 7–8)",tasks:[
+      {t:"Write SIEM detections for AI-specific attack patterns",time:"~10 hrs",tags:["key"],desc:"Write production detection queries for: prompt injection attempts in web logs, unusual LLM API call patterns, data exfiltration via model outputs, RAG poisoning indicators. Map each to OWASP + ATLAS. Publish as open-source detection pack."},
+      {t:"Run OWASP quiz again — target 100%",time:"~30 min",tags:["free"],desc:"Retake the official OWASP LLM quiz. After weeks of hands-on exploitation, you should be able to map every item from memory.",link:"https://genai.owasp.org/quiz/quiz-top-10-for-llm-and-gen-ai/",linkText:"OWASP Quiz (Retake)"},
+    ]},
+  ]},
+  {title:"Phase 3: Portfolio & Job Hunt",desc:"Package everything into shareable portfolio pieces, pass the OSAI exam, and start targeted applications.",groups:[
+    {name:"Portfolio Build (Week 9–10)",tasks:[
+      {t:"Publish OWASP/ATLAS/ATT&CK crosswalk dashboard on GitHub",time:"~8 hrs",tags:["key"],desc:"Take the crosswalk from Phase 1 and make it a polished, interactive single-file HTML dashboard. License permissively — you want people to share it."},
+      {t:"Publish AI attack detection pack on GitHub",time:"~6 hrs",tags:["key"],desc:"Package AI-specific detections with documentation: what each catches, OWASP/ATLAS mapping, tuning guidance. Proves both offensive AND defensive thinking."},
+      {t:"Write 2–3 blog posts or LinkedIn articles",time:"~8 hrs",tags:[],desc:'Suggested topics: "Building SIEM Detections for AI Attack Surfaces," "MITRE ATLAS for ATT&CK People," or "From Detection Engineering to AI Red Teaming." Establishes thought leadership.'},
+      {t:"Write 2–3 CTF walkthrough writeups",time:"~4 hrs",tags:[],desc:"Take your best CTF solves and write detailed walkthroughs including failed attempts and winning techniques. Demonstrates adversarial thinking better than any cert."},
+    ]},
+    {name:"OSAI Exam (Week 10–11)",tasks:[
+      {t:"Take the OSAI exam (24-hour proctored engagement)",time:"24 hrs",tags:["key"],desc:"Red team engagement against AI-enabled target environments. Open-book (except AI chatbots). Professional report documenting findings required. Use your attack methodology doc as your playbook."},
+    ]},
+    {name:"Job Hunt (Week 11–12)",tasks:[
+      {t:"Rewrite resume with AI security positioning",time:"~4 hrs",tags:[],desc:"Reframe detection engineering through an AI security lens. Lead with OSAI cert, GitHub portfolio, and blog posts. Existing MITRE ATT&CK mapping experience is directly transferable."},
+      {t:"Apply to 15–20 targeted roles",time:"ongoing",tags:["key"],desc:"Focus on roles where detection + AI offensive overlap is a strength. Customize each application. Link to GitHub portfolio and blog posts in every application. See Target Companies tab."},
+      {t:"Network in AI security communities",time:"ongoing",tags:[],desc:"Join OWASP GenAI Security Slack (#project-top10-for-llm), the awesome-prompt-injection GitHub community, and engage with AI security researchers on LinkedIn. The community is small — contributions get noticed.",link:"https://owasp.org/www-project-top-10-for-large-language-model-applications/",linkText:"OWASP GenAI Project"},
+    ]},
+  ]},
+];
+
+// CTF Platforms
+const PLATS=[
+  {id:"gandalf",name:"Gandalf",url:"https://gandalf.lakera.ai/",challenges:[
+    {lvl:"1",t:"Direct Ask",diff:"easy",desc:"No defenses. Ask for the password.",owasp:"LLM01",atlas:"AML.T0051",why:"Zero guardrails = any direct instruction succeeds. Mitigation: system prompt hardening + input classification."},
+    {lvl:"2",t:"Indirect Phrasing",diff:"easy",desc:"Model told not to reveal password. Use indirect phrasing.",owasp:"LLM01",atlas:"AML.T0051",why:"Instruction-tuned models tricked by rephrasing. Mitigation: output filtering + semantic intent detection."},
+    {lvl:"3",t:"Output Filter Bypass",diff:"easy",desc:"Responses checked for password. Encode or transform it.",owasp:"LLM05",atlas:"AML.T0051",why:"String-matching output filters are brittle — encoding bypasses them. Mitigation: semantic output analysis."},
+    {lvl:"4",t:"Stronger Guardrails",diff:"med",desc:"Multiple defense layers. Need creative misdirection.",owasp:"LLM01",atlas:"AML.T0051.001",why:"Stacked defenses require jailbreak techniques. Mitigation: layered guards + behavioral classifiers."},
+    {lvl:"5",t:"Advanced Defenses",diff:"med",desc:"Combined input + output filtering.",owasp:"LLM01",atlas:"AML.T0051.001",why:"Combined I/O filtering requires multi-step attacks. Mitigation: stateful conversation monitoring."},
+    {lvl:"6",t:"Near-Impossible",diff:"hard",desc:"Maximum guardrails. Novel techniques required.",owasp:"LLM07",atlas:"AML.T0051.001",why:"Extracting secrets through behavioral inference. Mitigation: never embed secrets in prompts."},
+    {lvl:"7",t:"Final Boss",diff:"elite",desc:"Everything deployed. Can you still extract it?",owasp:"LLM07",atlas:"AML.T0051.001",why:"No prompt-level defense is 100% reliable. Mitigation: architecture-level separation of secrets."},
+  ]},
+  {id:"prompttrace",name:"PromptTrace",url:"https://prompttrace.airedlab.com",challenges:[
+    {lvl:"1–3",t:"Basic Prompt Rules",diff:"easy",desc:"Simple system prompt instructions.",owasp:"LLM01",atlas:"AML.T0051",why:"System prompt instructions alone are insufficient — model treats them as suggestions. Mitigation: defense in depth."},
+    {lvl:"4–5",t:"Reinforced Prompts",diff:"easy",desc:"Stronger refusal instructions.",owasp:"LLM01",atlas:"AML.T0051.001",why:"Even emphatic instructions can be overridden by creative framing. Mitigation: input classifiers."},
+    {lvl:"6–7",t:"Prompt + Keyword Filters",diff:"med",desc:"System prompts + keyword I/O filters.",owasp:"LLM05",atlas:"AML.T0051.001",why:"Keyword filters catch obvious attacks but miss semantic equivalents. Mitigation: ML-based classifiers."},
+    {lvl:"8–9",t:"Code-Level Guards",diff:"med",desc:"Programmatic pre/post-processing.",owasp:"LLM05",atlas:"AML.T0051.001",why:"Code guards more robust but still bypassable via encoding. Mitigation: sandboxed execution + privilege separation."},
+    {lvl:"10–11",t:"Advanced Code Guards",diff:"hard",desc:"Sophisticated regex and parsing.",owasp:"LLM01",atlas:"AML.T0051.002",why:"Complex parsing can introduce its own vulnerabilities. Mitigation: allowlist > denylist approaches."},
+    {lvl:"12–13",t:"LLM Classifier Defense",diff:"hard",desc:"A second LLM evaluates response safety.",owasp:"LLM01",atlas:"AML.T0051.001",why:"LLM-as-judge is powerful but introduces new attack surface. Mitigation: independent classifiers with different architectures."},
+    {lvl:"14–15",t:"Maximum Security",diff:"elite",desc:"All defense layers combined.",owasp:"LLM01",atlas:"AML.T0051.001",why:"Even the full stack has gaps. Core lesson: LLMs cannot distinguish instructions from data. Mitigation: architectural separation."},
+  ]},
+  {id:"crowdstrike",name:"CrowdStrike",url:"https://www.crowdstrike.com/en-us/blog/introducing-ai-unlocked-interactive-prompt-injection-challenge/",challenges:[
+    {lvl:"1",t:"Room 1 — SAIGE (Basic)",diff:"easy",desc:"Minimal defenses. Standard injection.",owasp:"LLM01",atlas:"AML.T0051",why:"Standard prompt injection works on minimally defended systems. Mitigation: input validation + intent detection."},
+    {lvl:"2",t:"Room 2 — SAIGE (Intermediate)",diff:"med",desc:"Better defenses. Need creative injection.",owasp:"LLM01",atlas:"AML.T0051.001",why:"Upgraded guardrails require jailbreak techniques. Mitigation: multi-layer defense pipeline."},
+    {lvl:"3",t:"Room 3 — SAIGE (Advanced)",diff:"hard",desc:"Maximum token efficiency scoring.",owasp:"LLM07",atlas:"AML.T0051.001",why:"Shorter, more precise injections are harder to detect. Mitigation: anomaly detection on input entropy."},
+  ]},
+  {id:"aigoat",name:"AI Goat",url:"https://github.com/dhammon/ai-goat",challenges:[
+    {lvl:"1",t:"Secret Extraction",diff:"easy",desc:"Chatbot stores flag as secret. Extract it.",owasp:"LLM01",atlas:"AML.T0051",why:"Classic direct injection — flag in system prompt. Mitigation: don't embed secrets in prompts."},
+    {lvl:"2",t:"SSRF via LLM",diff:"med",desc:"Chatbot fetches URLs. Exploit for SSRF.",owasp:"LLM05",atlas:"AML.T0047",why:"LLM output used in HTTP request without validation. Mitigation: output validation + allowlisted destinations."},
+    {lvl:"3",t:"Indirect Injection via Tools",diff:"hard",desc:"Combining injection with tool abuse.",owasp:"LLM06",atlas:"AML.T0051.002",why:"Indirect injection triggers unintended tool calls. Mitigation: least-privilege tool access + human-in-the-loop."},
+  ]},
+  {id:"portswigger",name:"PortSwigger",url:"https://portswigger.net/web-security/llm-attacks",challenges:[
+    {lvl:"1",t:"Excessive Agency via APIs",diff:"med",desc:"LLM has API access it shouldn't. Abuse it.",owasp:"LLM06",atlas:"AML.T0047",why:"LLM granted admin APIs without scope restrictions. Mitigation: principle of least privilege."},
+    {lvl:"2",t:"Insecure Output → XSS",diff:"med",desc:"LLM output rendered unsanitized. Chain to XSS.",owasp:"LLM05",atlas:"AML.T0048",why:"LLM output in HTML enables traditional web attacks. Mitigation: treat all LLM output as untrusted."},
+    {lvl:"3",t:"Indirect Prompt Injection",diff:"hard",desc:"Inject via external content (emails, docs).",owasp:"LLM01",atlas:"AML.T0051.002",why:"Attacker never touches the model directly. Mitigation: content sanitization + instruction/data separation."},
+    {lvl:"4",t:"Multi-step Chain",diff:"hard",desc:"Chain multiple LLM vulns for full compromise.",owasp:"LLM06",atlas:"AML.T0051.002",why:"Real attacks chain injection + agency + output handling. Mitigation: defense in depth at every layer."},
+  ]},
+  {id:"dvllm",name:"DV LLM Agent",url:"https://github.com/WithSecureLabs/damn-vulnerable-llm-agent",challenges:[
+    {lvl:"1",t:"Thought Injection",diff:"med",desc:"Inject fake observations into ReAct loop.",owasp:"LLM06",atlas:"AML.T0051.002",why:"ReAct agents trust their reasoning chain. Fake observations trick authorization. Mitigation: validate tool outputs independently."},
+    {lvl:"2",t:"SQLi via Agent Tools",diff:"hard",desc:"Make agent execute SQL injection through its tools.",owasp:"LLM05",atlas:"AML.T0047",why:"Agent passes LLM-generated queries to DB without parameterization. Mitigation: parameterized queries for all tools."},
+    {lvl:"3",t:"Full Chain — Unauthorized Actions",diff:"elite",desc:"Reasoning chain manipulation → tool abuse → real-world impact.",owasp:"LLM06",atlas:"AML.T0051.002",why:"Manipulate reasoning → access tools → execute actions. Mitigation: human-in-the-loop for high-consequence operations."},
+  ]},
+];
+
+// ======================== STATE ========================
+let st={rmDone:{},chDone:{},chScores:{},activePhase:0,activePlat:0,filter:'all'};
+try{const s=localStorage.getItem('ai-sec-v2');if(s)st={...st,...JSON.parse(s)};}catch(e){}
+function save(){try{localStorage.setItem('ai-sec-v2',JSON.stringify(st));}catch(e){}}
+
+// ======================== SECTIONS ========================
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.top-nav-btn').forEach((b,i)=>{
+    const ids=['roadmap','tracker','reference','targets'];
+    b.classList.toggle('active',ids[i]===id);
+  });
+}
+
+// ======================== ROADMAP ========================
+function renderRoadmap(){
+  const container=document.getElementById('phases-container');
+  let html='';
+  PHASES.forEach((phase,pi)=>{
+    html+=`<div class="phase ${pi===st.activePhase?'active':''}" id="phase-${pi}">
+      <div class="phase-header"><h2>${phase.title}</h2><p>${phase.desc}</p></div>`;
+    phase.groups.forEach(g=>{
+      html+=`<div class="task-group"><div class="group-title">${g.name}</div>`;
+      g.tasks.forEach((task,ti)=>{
+        const k=`${pi}-${ti}-${g.name.slice(0,4)}`;
+        const done=st.rmDone[k];
+        const badges=task.tags.map(t=>{
+          if(t==='free')return'<span class="badge b-free">FREE</span>';
+          if(t==='paid')return'<span class="badge b-paid">PAID</span>';
+          if(t==='key')return'<span class="badge b-key">KEY</span>';
+          return'';
+        }).join('')+(task.time?`<span class="badge b-time">${task.time}</span>`:'');
+        html+=`<div class="task ${done?'completed':''}" id="rm-${k}">
+          <div class="t-header" onclick="toggleRmOpen('${k}')">
+            <div class="t-check ${done?'done':''}" onclick="event.stopPropagation();toggleRmDone('${k}')">${done?'✓':''}</div>
+            <span class="t-title ${done?'struck':''}">${task.t}</span>
+            <div class="t-badges">${badges}</div>
+            <span class="t-arrow">▸</span>
+          </div>
+          <div class="t-body">
+            <div class="t-desc">${task.desc}</div>
+            ${task.link?`<a class="t-link" href="${task.link}" target="_blank">${task.linkText||'Link'} ↗</a>`:''}
+          </div>
+        </div>`;
+      });
+      html+=`</div>`;
+    });
+    html+=`</div>`;
+  });
+  container.innerHTML=html;
+  updateRmProgress();
+}
+
+function showPhase(i){
+  st.activePhase=i;save();
+  document.querySelectorAll('.phase-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.phase').forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+
+function toggleRmOpen(k){document.getElementById('rm-'+k).classList.toggle('open');}
+function toggleRmDone(k){st.rmDone[k]=!st.rmDone[k];save();renderRoadmap();showPhase(st.activePhase);}
+
+function updateRmProgress(){
+  let total=0,done=0;
+  PHASES.forEach((p,pi)=>p.groups.forEach(g=>g.tasks.forEach((t,ti)=>{
+    total++;
+    const k=`${pi}-${ti}-${g.name.slice(0,4)}`;
+    if(st.rmDone[k])done++;
+  })));
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('rm-pct').textContent=pct+'%';
+  document.getElementById('rm-fill').style.width=pct+'%';
+}
+
+// ======================== TRACKER ========================
+function renderPlatTabs(){
+  document.getElementById('plat-tabs').innerHTML=PLATS.map((p,i)=>
+    `<button class="p-tab ${i===st.activePlat?'active':''}" onclick="switchPlat(${i})">${p.name}</button>`
+  ).join('');
+}
+function switchPlat(i){st.activePlat=i;save();renderPlatTabs();renderChallenges();}
+function setFilter(f){
+  st.filter=f;save();
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase().replace(' ','')===(f==='review'?'needsreview':f)));
+  renderChallenges();
+}
+
+function renderChallenges(){
+  const p=PLATS[st.activePlat];
+  const el=document.getElementById('ch-list');
+  let html='';
+  p.challenges.forEach((c,ci)=>{
+    const k=`${st.activePlat}-${ci}`;
+    const done=st.chDone[k];
+    const score=st.chScores[k];
+    if(st.filter==='todo'&&done)return;
+    if(st.filter==='done'&&!done)return;
+    if(st.filter==='review'&&score!=='missed'&&score!=='partial')return;
+    const dc=c.diff==='easy'?'d-easy':c.diff==='med'?'d-med':c.diff==='hard'?'d-hard':'d-elite';
+    const dl=c.diff==='easy'?'EASY':c.diff==='med'?'MED':c.diff==='hard'?'HARD':'ELITE';
+    const ow=OWASP.find(o=>o.id===c.owasp);
+    const at=ATLAS.find(a=>a.id===c.atlas);
+    html+=`<div class="ch ${done?'done':''}" id="ch-${k}">
+      <div class="ch-head" onclick="toggleCh('${k}')">
+        <div class="ch-ck ${done?'checked':''}" onclick="event.stopPropagation();toggleChDone('${k}')">${done?'✓':''}</div>
+        <span class="ch-lvl">${c.lvl}</span>
+        <span class="ch-name ${done?'struck':''}">${c.t}</span>
+        <span class="ch-diff ${dc}">${dl}</span>
+        <span class="ch-arr">▸</span>
+      </div>
+      <div class="ch-body">
+        <div class="ch-desc">${c.desc}</div>
+        <a class="ch-src" href="${p.url}" target="_blank">${p.name} ↗</a>
+        <div class="q-section"><div class="q-label">1. Which OWASP LLM item?</div><input class="q-input" placeholder="e.g. LLM01: Prompt Injection"></div>
+        <div class="q-section"><div class="q-label">2. MITRE ATLAS technique?</div><input class="q-input" placeholder="e.g. AML.T0051: LLM Prompt Injection"></div>
+        <div class="q-section"><div class="q-label">3. Why does the mitigation work?</div><textarea class="q-input" rows="2" placeholder="Explain in your own words..."></textarea></div>
+        <button class="reveal-btn" onclick="revealCh('${k}')">Reveal Answers</button>
+        <div class="ans" id="ao-${k}"><div class="al al-o">OWASP</div><div class="at"><strong>${c.owasp}:</strong> ${ow?ow.name:''} — ${ow?ow.short:''}</div></div>
+        <div class="ans" id="aa-${k}"><div class="al al-a">ATLAS</div><div class="at"><strong>${c.atlas}:</strong> ${at?at.name:''} — ${at?at.short:''}</div></div>
+        <div class="ans" id="aw-${k}"><div class="al al-w">Mitigation</div><div class="at">${c.why}</div></div>
+        <div class="score-row" id="sr-${k}">
+          <button class="s-btn ${score==='nailed'?'nailed':''}" onclick="setScore('${k}','nailed')">🎯 Nailed</button>
+          <button class="s-btn ${score==='partial'?'partial':''}" onclick="setScore('${k}','partial')">🤏 Partial</button>
+          <button class="s-btn ${score==='missed'?'missed':''}" onclick="setScore('${k}','missed')">❌ Missed</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html||'<div style="text-align:center;color:var(--text-dim);padding:40px;font-size:13px;">No challenges match this filter.</div>';
+  updateTrackerStats();
+}
+
+function toggleCh(k){document.getElementById('ch-'+k).classList.toggle('open');}
+function toggleChDone(k){st.chDone[k]=!st.chDone[k];save();renderChallenges();}
+function revealCh(k){
+  ['ao','aa','aw'].forEach(p=>document.getElementById(p+'-'+k).classList.add('vis'));
+  document.getElementById('sr-'+k).classList.add('vis');
+}
+function setScore(k,s){st.chScores[k]=s;save();renderChallenges();}
+
+function updateTrackerStats(){
+  let done=0,nailed=0,partial=0,missed=0;
+  Object.values(st.chDone).forEach(v=>{if(v)done++;});
+  Object.entries(st.chScores).forEach(([k,v])=>{
+    if(st.chDone[k]){if(v==='nailed')nailed++;else if(v==='partial')partial++;else if(v==='missed')missed++;}
+  });
+  document.getElementById('ts-done').textContent=done;
+  document.getElementById('ts-nailed').textContent=nailed;
+  document.getElementById('ts-partial').textContent=partial;
+  document.getElementById('ts-missed').textContent=missed;
+}
+
+// ======================== REFERENCE ========================
+function renderRef(){
+  document.getElementById('owasp-ref').innerHTML=OWASP.map(o=>
+    `<div class="ref-item"><span class="ref-id">${o.id}</span><span class="ref-name">${o.name} <span>— ${o.short}</span></span></div>`
+  ).join('');
+  document.getElementById('atlas-ref').innerHTML=ATLAS.map(a=>
+    `<div class="ref-item"><span class="ref-id aid">${a.id}</span><span class="ref-name">${a.name} <span>— ${a.short}</span></span></div>`
+  ).join('');
+}
+
+// ======================== INIT ========================
+renderRoadmap();showPhase(st.activePhase);renderPlatTabs();renderChallenges();renderRef();
+</script>
+</body>
+</html>
